@@ -122,3 +122,34 @@ http://127.0.0.1:8000/sync/
 http://127.0.0.1:8000/thread/
 http://127.0.0.1:8000/transaction/
 ```
+
+
+## Custom Classes in Python
+
+### Rectangle Class
+
+File: `rectangle.py`
+
+Requirements satisfied:
+
+1. Rectangle requires `length` and `width` during initialization.
+2. Rectangle instances are iterable.
+3. Iteration returns:
+
+```python
+{'length': 10}
+{'width': 5}
+```
+
+Implementation:
+
+```python
+class Rectangle:
+    def __init__(self, length: int, width: int):
+        self.length = length
+        self.width = width
+
+    def __iter__(self):
+        yield {"length": self.length}
+        yield {"width": self.width}
+```
